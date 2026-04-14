@@ -56,3 +56,115 @@ function Navbar() {
   );
 }
 export default Navbar;
+
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <AuthProvider>
+      <App />
+    </AuthProvider>
+  </React.StrictMode>,
+);
+
+
+
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+const router = createBrowserRouter([
+  { path: "/", element: <Welcome /> },
+  { path: "/profil", element: <Profile /> },
+]);
+
+
+
+
+<div style={{ padding: "20px", textAlign: "center" }}>
+      <h1 style={{ color: "#4facfe" }}>Démonstration du Data Mode</h1>
+      <div
+        style={{
+          margin: "20px 0",
+          display: "flex",
+          justifyContent: "center",
+          gap: "10px",
+        }}
+      >
+        <Link to="/projet1">
+          <button style={{ padding: "10px", cursor: "pointer" }}>
+            Voir Welcome
+          </button>
+        </Link>
+        <Link to="/profil">
+          <button
+            style={{
+              padding: "10px",
+              cursor: "pointer",
+              backgroundColor: "#2575fc",
+              color: "white",
+            }}
+          >
+            Voir mon profil
+          </button>
+        </Link>
+      </div>
+
+      <hr />
+      <div style={{ marginTop: "20px" }}>
+        <Welcome />
+      </div>
+    </div>
+    
+  );
+}
+
+
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
+import Navbar from "./components/Navbar";
+import Welcome from "./components/Welcome";
+import Profile from "./components/Profile";
+import { CustomInput, ActionButton } from "./components/FormElements";
+import Login from "./components/Login";
+import Dashboard from "./pages/Dashboard";
+import Projet2 from "./pages/Projet2";
+import Projet1 from "./pages/Projet1";
+
+function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Profile />} />
+          <Route path="/*" element={<Projet1 />} />
+          <Route path="/profil" element={<Profile />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route
+            path="/formulaire"
+            element={
+              <div>
+                <h2>Mon Formulaire</h2>
+                <CustomInput label="Nom" placeholder="Entre ton nom" />
+                <ActionButton text="Envoyer" color="blue" />
+              </div>
+            }
+          />
+          <Route path="/projet2/:nom" element={<Projet2 />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  );
+}
+
+export default App;
+
+
+<li style={{ cursor: "pointer", color: "red" }} onClick={handleLogout}>
+        Déconnexion
+      </li>
+
+      <button
+        style={{ cursor: "pointer" }}
+        onClick={() => alert("Déconnexion")}
+      >
+        Déconnexion
+      </button>

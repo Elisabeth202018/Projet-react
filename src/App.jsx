@@ -1,71 +1,40 @@
-import { useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
 import Navbar from "./components/Navbar";
-import { CustomInput, ActionButton } from "./components/FormElements";
 import Welcome from "./components/Welcome";
 import Profile from "./components/Profile";
+import { CustomInput, ActionButton } from "./components/FormElements";
+import Login from "./components/Login";
+import Dashboard from "./pages/Dashboard";
+import Projet2 from "./pages/Projet2";
+import Projet1 from "./pages/Projet1";
 
 function App() {
-  const [page, setPage] = useState("accueil");
-  const [email, setEmail] = useState(""); // Creation de la memoire pour l'email
-  const [password, setPassword] = useState("");
-
   return (
-    <div style={{ textAlign: "center" }}>
-      <Navbar changerPage={setPage} />
-
-      <div style={{ padding: "20px" }}>
-        {page === "accueil" && (
-          <div>
-            <Welcome />
-            <Profile />
-            <div style={{ maxWidth: "300px", margin: "20px auto" }}>
-              <CustomInput
-                label="Email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-              <CustomInput
-                label="Password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-              <ActionButton text="Se connecter" color="#646cff" />
-            </div>
-          </div>
-        )}
-
-        {/* Condition d'affichage Profil */}
-        {page === "profil" && (
-          <div
-            style={{
-              padding: "50px",
-              background: "#f9f9f9",
-              borderRadius: "10px",
-            }}
-          >
-            <h2>Mon profil professionnel</h2>
-            <Profile />
-            <p>
-              <strong>Nom :</strong> Pola Reine
-            </p>
-            <p>
-              <strong>Etudes :</strong> Licence 2 Informatique - Université de
-              Youndé 1
-            </p>
-            <button onClick={() => setPage("accueil")}>Retour</button>
-          </div>
-        )}
-
-        {/*Condition d'affichage des paramètres*/}
-        {page == "Paramètres" && (
-          <div>
-            <h2>Paramètres</h2>
-            <p>Ici, tu pourras changer le mode sombre ou la langue.</p>
-            <ActionButton text="Passer en mode sombre" color="black" />
-          </div>
-        )}
-      </div>
-    </div>
+    <AuthProvider>
+      <BrowserRouter>
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Welcome />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/projet1" element={<Projet1 />} />
+          <Route path="/projet2/:nom" element={<Projet2 />} />
+          <Route path="/profil" element={<Profile />} />
+          <Route
+            path="/formulaire"
+            element={
+              <div>
+                <h2>Mon Formulaire</h2>
+                <CustomInput label="Nom" placeholder="Entre ton nom" />
+                <ActionButton text="Envoyer" color="blue" />
+              </div>
+            }
+          />
+          <Route path="*" element={<h1>Page non trouvée (404)</h1>} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 
